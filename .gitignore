@@ -1,0 +1,16 @@
+# Banco de dados local
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Configurações e segredos
+.env
+.env.*
+
+# Dependências
+vendor/
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
