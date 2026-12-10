@@ -1,3 +1,8 @@
+import { app, auth } from './config/firebase-config.js';
+
+console.log('Firebase inicializado:', app);
+console.log('Firebase Authentication:', auth);
+
 const listaProducoes = document.getElementById('listaProducoes');
 
 function carregarProducoes() {
