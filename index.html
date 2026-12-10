@@ -19,6 +19,86 @@
 
     <main>
         <section>
+            <h2>Adicionar produção</h2>
+
+            <form id="formularioProducao">
+
+                <div>
+                    <label for="titulo">Título:</label>
+                    <input type="text" id="titulo" name="titulo" required>
+                </div>
+
+                <div>
+                    <label for="tipo">Tipo:</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecione</option>
+                        <option value="Filme">Filme</option>
+                        <option value="Série">Série</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="genero">Gênero:</label>
+                    <input type="text" id="genero" name="genero">
+                </div>
+
+                <div>
+                    <label for="anoLancamento">Ano de lançamento:</label>
+                    <input type="number" id="anoLancamento" name="anoLancamento" min="1888" max="2100">
+                </div>
+
+                <div>
+                    <label for="diretorCriador">Diretor ou criador:</label>
+                    <input type="text" id="diretorCriador" name="diretorCriador">
+                </div>
+
+                <div id="campoDuracao" hidden>
+                    <label for="duracaoMinutos">Duração (em minutos):</label>
+                    <input type="number" id="duracaoMinutos" name="duracaoMinutos" min="1">
+                </div>
+
+                <div id="campoTemporadas" hidden>
+                    <label for="totalTemporadas">Total de temporadas:</label>
+                    <input type="number" id="totalTemporadas" name="totalTemporadas" min="1">
+                </div>
+
+                <div>
+                    <label for="status">Status:</label>
+
+                    <select id="status" name="status" required>
+                        <option value="">Selecione</option>
+                        <option value="Quero assistir">Quero assistir</option>
+                        <option value="Assistindo">Assistindo</option>
+                        <option value="Concluído">Concluído</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="avaliacao">Avaliação (0 a 10):</label>
+
+                    <input type="number" id="avaliacao" name="avaliacao" min="0" max="10" step="0.1">
+                </div>
+
+                <div>
+                    <label for="dataVisualizacao">Data de visualização:</label>
+
+                    <input type="date" id="dataVisualizacao" name="dataVisualizacao">
+                </div>
+
+                <div>
+                    <label for="observacoes">Observações:</label>
+
+                    <textarea id="observacoes" name="observacoes" rows="4"></textarea>
+                </div>
+
+                <div>
+                    <button type="submit">Cadastrar produção</button>
+                </div>
+
+            </form>
+        </section>
+
+        <section>
             <h2>Minhas produções</h2>
 
             <div id="listaProducoes">

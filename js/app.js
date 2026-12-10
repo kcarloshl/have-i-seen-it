@@ -44,3 +44,27 @@ function carregarProducoes() {
 }
 
 carregarProducoes();
+
+const tipoProducao = document.getElementById('tipo');
+
+const campoDuracao = document.getElementById('campoDuracao');
+const campoTemporadas = document.getElementById('campoTemporadas');
+
+function controlarCampos() {
+    if (tipoProducao.value === 'Filme') {
+        campoDuracao.hidden = false;
+        campoTemporadas.hidden = true;
+
+    } else if (tipoProducao.value === 'Série') {
+        campoDuracao.hidden = true;
+        campoTemporadas.hidden = false;
+
+    } else {
+        campoDuracao.hidden = true;
+        campoTemporadas.hidden = true;
+    }
+}
+
+tipoProducao.addEventListener('change', controlarCampos);
+
+controlarCampos();
