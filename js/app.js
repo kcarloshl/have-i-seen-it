@@ -20,9 +20,11 @@ console.log('Firebase inicializado:', app);
 console.log('Firebase Authentication:', auth);
 
 const listaProducoes = document.getElementById('listaProducoes');
-
 const formularioProducao = document.getElementById('formularioProducao');
+const salvarProducaoButton = document.getElementById('salvarProducaoButton');
 
+let producaoEmEdicao = null;
+let producoesCarregadas = [];
 
 formularioProducao.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -37,6 +39,7 @@ formularioProducao.addEventListener('submit', async (event) => {
         const token = await usuario.getIdToken();
 
         const dados = {
+            id: producaoEmEdicao,
             titulo: document.getElementById('titulo').value,
             tipo: document.getElementById('tipo').value,
             genero: document.getElementById('genero').value,
@@ -50,7 +53,11 @@ formularioProducao.addEventListener('submit', async (event) => {
             observacoes: document.getElementById('observacoes').value
         };
 
-        const resposta = await fetch('php/api/cadastrar-producao.php', {
+        const url = producaoEmEdicao
+            ? 'php/api/atualizar-producao.php'
+            : 'php/api/cadastrar-producao.php';
+
+        const resposta = await fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -68,6 +75,11 @@ formularioProducao.addEventListener('submit', async (event) => {
         alert(resultado.mensagem);
 
         formularioProducao.reset();
+
+        producaoEmEdicao = null;
+
+        salvarProducaoButton.textContent = 'Cadastrar produção';
+
         controlarCampos();
         carregarProducoes();
 
@@ -100,6 +112,8 @@ async function carregarProducoes() {
 
         const producoes = await resposta.json();
 
+        producoesCarregadas = producoes;
+
         listaProducoes.innerHTML = '';
 
         if (producoes.length === 0) {
@@ -116,6 +130,10 @@ async function carregarProducoes() {
                 <h3>${producao.titulo}</h3>
                 <p>Tipo: ${producao.tipo}</p>
                 <p>Status: ${producao.status}</p>
+
+                <button type="button" class="editarButton" data-id="${producao.id}">
+                    Editar
+                </button>
             `;
 
             listaProducoes.appendChild(item);
@@ -130,6 +148,44 @@ async function carregarProducoes() {
     }
 }
 
+listaProducoes.addEventListener('click', (event) => {
+    const botao = event.target.closest('.editarButton');
+
+    if (!botao) {
+        return;
+    }
+
+    const id = botao.dataset.id;
+
+    const producao = producoesCarregadas.find(
+        item => item.id == id
+    );
+
+    if (!producao) {
+        alert('Produção não encontrada.');
+        return;
+    }
+
+    producaoEmEdicao = producao.id;
+
+    salvarProducaoButton.textContent = 'Salvar alterações';
+
+    document.getElementById('titulo').value = producao.titulo;
+    document.getElementById('tipo').value = producao.tipo;
+    document.getElementById('genero').value = producao.genero || '';
+    document.getElementById('anoLancamento').value = producao.ano_lancamento || '';
+    document.getElementById('diretorCriador').value = producao.diretor_criador || '';
+    document.getElementById('duracaoMinutos').value = producao.duracao_minutos || '';
+    document.getElementById('totalTemporadas').value = producao.total_temporadas || '';
+    document.getElementById('status').value = producao.status;
+    document.getElementById('avaliacao').value = producao.avaliacao ?? '';
+    document.getElementById('dataVisualizacao').value = producao.data_visualizacao || '';
+    document.getElementById('observacoes').value = producao.observacoes || '';
+
+    controlarCampos();
+
+    console.log('Produção selecionada:', producao);
+});
 
 const tipoProducao = document.getElementById('tipo');
 
