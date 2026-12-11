@@ -6,12 +6,19 @@
     --cor-status-fundo: #dbeafe;
     --cor-status-texto: #1d4ed8;
     --cor-categoria: #64748b;
+    --cor-fundo-pagina: #f1f5f9;
+    --cor-texto-principal: #334155;
+    --cor-fundo-cabecalho: #1e293b;
+    --cor-texto-cabecalho: #ffffff;
+    --cor-subtexto-cabecalho: #cbd5e1;
 }
 
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 20px;
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-principal);
 }
 
 .producao-item {
@@ -106,6 +113,93 @@ body {
     opacity: 0.85;
 }
 
+.cabecalho {
+    background-color: var(--cor-fundo-cabecalho);
+    color: var(--cor-texto-cabecalho);
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.cabecalho h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.cabecalho p {
+    margin: 0;
+    color: var(--cor-subtexto-cabecalho);
+    font-size: 16px;
+}
+
+section h2 {
+    color: var(--cor-titulo);
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--cor-borda);
+}
+
+input,
+select,
+textarea {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--cor-status-texto);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--cor-titulo);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+button {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.filtros-producoes {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filtro-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filtro-item input,
+.filtro-item select {
+    width: 100%;
+}
+
 @media (max-width: 600px) {
     .producao-cabecalho {
         align-items: flex-start;
@@ -118,5 +212,9 @@ body {
 
     .producao-acoes {
         flex-wrap: wrap;
+    }
+
+    .filtros-producoes {
+        grid-template-columns: 1fr;
     }
 }
