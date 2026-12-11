@@ -134,6 +134,10 @@ async function carregarProducoes() {
                 <button type="button" class="editarButton" data-id="${producao.id}">
                     Editar
                 </button>
+
+                <button type="button" class="excluirButton" data-id="${producao.id}">
+                    Excluir
+                </button>
             `;
 
             listaProducoes.appendChild(item);
@@ -148,14 +152,59 @@ async function carregarProducoes() {
     }
 }
 
-listaProducoes.addEventListener('click', (event) => {
-    const botao = event.target.closest('.editarButton');
+listaProducoes.addEventListener('click', async (event) => {
+    const botaoEditar = event.target.closest('.editarButton');
+    const botaoExcluir = event.target.closest('.excluirButton');
 
-    if (!botao) {
+    if (!botaoEditar && !botaoExcluir) {
         return;
     }
 
+    const botao = botaoEditar || botaoExcluir;
+
     const id = botao.dataset.id;
+
+    if (botaoExcluir) {
+        const confirmar = confirm(
+            'Tem certeza de que deseja excluir esta produção?'
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        const usuario = auth.currentUser;
+
+        if (!usuario) {
+            alert('Você precisa estar conectado para excluir uma produção.');
+            return;
+        }
+
+        const token = await usuario.getIdToken();
+
+        const resposta = await fetch('php/api/excluir-producao.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                id: id
+            })
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(resultado.erro || 'Erro ao excluir produção.');
+        }
+
+        alert(resultado.mensagem);
+
+        carregarProducoes();
+
+        return;
+    }
 
     const producao = producoesCarregadas.find(
         item => item.id == id
