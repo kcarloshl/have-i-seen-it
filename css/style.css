@@ -1,5 +1,122 @@
+:root {
+    --cor-fundo-card: #f5f5f5;
+    --cor-borda: #dcdcdc;
+    --cor-titulo: #333333;
+    --cor-texto: #555555;
+    --cor-status-fundo: #dbeafe;
+    --cor-status-texto: #1d4ed8;
+    --cor-categoria: #64748b;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 20px;
+}
+
+.producao-item {
+    background-color: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.producao-item h3 {
+    margin-top: 0;
+    color: var(--cor-titulo);
+}
+
+.producao-item p {
+    margin: 8px 0;
+    color: var(--cor-texto);
+}
+
+.producao-item button {
+    padding: 8px 14px;
+    margin-top: 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.producao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.producao-cabecalho h3 {
+    margin: 0;
+}
+
+.producao-status {
+    background-color: var(--cor-status-fundo);
+    color: var(--cor-status-texto);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.producao-categoria {
+    color: var(--cor-categoria);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.producao-detalhes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 20px;
+    margin-top: 15px;
+}
+
+.producao-detalhes p {
+    margin: 5px 0;
+}
+
+.producao-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.producao-acoes button {
+    margin: 0;
+    padding: 9px 18px;
+    font-weight: bold;
+}
+
+.editarButton {
+    background-color: #2563eb;
+    color: white;
+}
+
+.excluirButton {
+    background-color: #dc2626;
+    color: white;
+}
+
+.producao-acoes button:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    .producao-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .producao-detalhes {
+        grid-template-columns: 1fr;
+    }
+
+    .producao-acoes {
+        flex-wrap: wrap;
+    }
 }

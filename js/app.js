@@ -141,18 +141,62 @@ function exibirProducoes(producoes) {
     producoes.forEach(producao => {
         const item = document.createElement('div');
 
+        item.classList.add('producao-item');
+
         item.innerHTML = `
-            <h3>${producao.titulo}</h3>
-            <p>Tipo: ${producao.tipo}</p>
-            <p>Status: ${producao.status}</p>
+            <div class="producao-cabecalho">
+                <h3>${producao.titulo}</h3>
+                <span class="producao-status">${producao.status}</span>
+            </div>
 
-            <button type="button" class="editarButton" data-id="${producao.id}">
-                Editar
-            </button>
+            <p class="producao-categoria">
+                ${producao.tipo} · ${producao.genero || 'Gênero não informado'} · ${producao.ano_lancamento || 'Ano não informado'}
+            </p>
 
-            <button type="button" class="excluirButton" data-id="${producao.id}">
-                Excluir
-            </button>
+            <div class="producao-detalhes">
+                <p>
+                    <strong>Diretor/Criador:</strong>
+                    ${producao.diretor_criador || 'Não informado'}
+                </p>
+
+                ${producao.tipo === 'Filme' ? `
+                    <p>
+                        <strong>Duração:</strong>
+                        ${producao.duracao_minutos ? producao.duracao_minutos + ' minutos' : 'Não informada'}
+                    </p>
+                ` : `
+                    <p>
+                        <strong>Temporadas:</strong>
+                        ${producao.total_temporadas || 'Não informadas'}
+                    </p>
+                `}
+
+                <p>
+                    <strong>Avaliação:</strong>
+                    ${producao.avaliacao !== null ? producao.avaliacao + '/10' : 'Não avaliado'}
+                </p>
+
+                <p>
+                    <strong>Data de visualização:</strong>
+                    ${producao.data_visualizacao || 'Não informada'}
+                </p>
+            </div>
+
+            ${producao.observacoes ? `
+                <p class="producao-observacoes">
+                    <strong>Observações:</strong> ${producao.observacoes}
+                </p>
+            ` : ''}
+
+            <div class="producao-acoes">
+                <button type="button" class="editarButton" data-id="${producao.id}">
+                    Editar
+                </button>
+
+                <button type="button" class="excluirButton" data-id="${producao.id}">
+                    Excluir
+                </button>
+            </div>
         `;
 
         listaProducoes.appendChild(item);
