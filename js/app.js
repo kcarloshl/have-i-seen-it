@@ -117,6 +117,7 @@ async function carregarProducoes() {
 
         producoesCarregadas = producoes;
 
+        atualizarResumo(producoes);
         exibirProducoes(producoes);
 
     } catch (erro) {
@@ -126,6 +127,20 @@ async function carregarProducoes() {
             <p>Não foi possível carregar as produções.</p>
         `;
     }
+}
+
+function atualizarResumo(producoes) {
+    document.getElementById('totalProducoes').textContent =
+        producoes.length;
+
+    document.getElementById('totalQueroAssistir').textContent =
+        producoes.filter(producao => producao.status === 'Quero assistir').length;
+
+    document.getElementById('totalAssistindo').textContent =
+        producoes.filter(producao => producao.status === 'Assistindo').length;
+
+    document.getElementById('totalConcluido').textContent =
+        producoes.filter(producao => producao.status === 'Concluído').length;
 }
 
 function exibirProducoes(producoes) {
