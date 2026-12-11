@@ -4,10 +4,17 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 
 use Kreait\Firebase\Factory;
 
+$caminhoLocal = 'C:/xampp/private/firebase-service-account.json';
+
+$caminhoHospedagem = dirname(__DIR__, 2)
+    . '/private/firebase-service-account.json';
+
+$caminhoCredencial = file_exists($caminhoLocal)
+    ? $caminhoLocal
+    : $caminhoHospedagem;
+
 $factory = (new Factory)
-    ->withServiceAccount(
-        'C:/xampp/private/firebase-service-account.json'
-    );
+    ->withServiceAccount($caminhoCredencial);
 
 $auth = $factory->createAuth();
 

@@ -1,6 +1,13 @@
 <?php
 
-$databasePath = 'C:/xampp/private/have_i_seen_it.db';
+$caminhoLocal = 'C:/xampp/private/have_i_seen_it.db';
+
+$caminhoHospedagem = dirname(__DIR__, 2)
+    . '/private/have_i_seen_it.db';
+
+$databasePath = file_exists($caminhoLocal)
+    ? $caminhoLocal
+    : $caminhoHospedagem;
 
 try {
     $pdo = new PDO('sqlite:' . $databasePath);
