@@ -24,10 +24,19 @@ const pesquisaTitulo = document.getElementById('pesquisaTitulo');
 const filtroTipo = document.getElementById('filtroTipo');
 const filtroStatus = document.getElementById('filtroStatus');
 const formularioProducao = document.getElementById('formularioProducao');
+const mostrarFormularioButton = document.getElementById('mostrarFormularioButton');
 const salvarProducaoButton = document.getElementById('salvarProducaoButton');
 
 let producaoEmEdicao = null;
 let producoesCarregadas = [];
+
+mostrarFormularioButton.addEventListener('click', () => {
+    formularioProducao.hidden = !formularioProducao.hidden;
+
+    mostrarFormularioButton.textContent = formularioProducao.hidden
+        ? 'Adicionar produção'
+        : 'Fechar formulário';
+});
 
 formularioProducao.addEventListener('submit', async (event) => {
     event.preventDefault();
