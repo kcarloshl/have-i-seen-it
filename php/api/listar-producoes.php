@@ -3,12 +3,19 @@
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/firebase.php';
 
 try {
-    $sql = "SELECT * FROM producoes";
+    $usuarioUid = verificarUsuario();
+
+    $sql = "SELECT * FROM producoes
+            WHERE usuario_uid = :usuario_uid";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute();
+
+    $stmt->execute([
+        ':usuario_uid' => $usuarioUid
+    ]);
 
     $producoes = $stmt->fetchAll();
 

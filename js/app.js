@@ -1,54 +1,135 @@
 import { app, auth } from './config/firebase-config.js';
 
+import {
+    createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
 console.log('Firebase inicializado:', app);
 console.log('Firebase Authentication:', auth);
 
 const listaProducoes = document.getElementById('listaProducoes');
 
-function carregarProducoes() {
-    fetch('php/api/listar-producoes.php')
-        .then(resposta => {
-            if (!resposta.ok) {
-                throw new Error('Erro ao buscar produções.');
-            }
+const formularioProducao = document.getElementById('formularioProducao');
 
-            return resposta.json();
-        })
-        .then(producoes => {
 
-            listaProducoes.innerHTML = '';
+formularioProducao.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-            if (producoes.length === 0) {
-                listaProducoes.innerHTML = `
-                    <p>Nenhuma produção cadastrada.</p>
-                `;
+    try {
+        const usuario = auth.currentUser;
 
-                return;
-            }
+        if (!usuario) {
+            throw new Error('Você precisa estar conectado para cadastrar uma produção.');
+        }
 
-            producoes.forEach(producao => {
-                const item = document.createElement('div');
+        const token = await usuario.getIdToken();
 
-                item.innerHTML = `
-                    <h3>${producao.titulo}</h3>
-                    <p>Tipo: ${producao.tipo}</p>
-                    <p>Status: ${producao.status}</p>
-                `;
+        const dados = {
+            titulo: document.getElementById('titulo').value,
+            tipo: document.getElementById('tipo').value,
+            genero: document.getElementById('genero').value,
+            anoLancamento: document.getElementById('anoLancamento').value,
+            diretorCriador: document.getElementById('diretorCriador').value,
+            duracaoMinutos: document.getElementById('duracaoMinutos').value,
+            totalTemporadas: document.getElementById('totalTemporadas').value,
+            status: document.getElementById('status').value,
+            avaliacao: document.getElementById('avaliacao').value,
+            dataVisualizacao: document.getElementById('dataVisualizacao').value,
+            observacoes: document.getElementById('observacoes').value
+        };
 
-                listaProducoes.appendChild(item);
-            });
-
-        })
-        .catch(erro => {
-            console.error(erro);
-
-            listaProducoes.innerHTML = `
-                <p>Não foi possível carregar as produções.</p>
-            `;
+        const resposta = await fetch('php/api/cadastrar-producao.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(dados)
         });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(resultado.erro || 'Erro ao cadastrar produção.');
+        }
+
+        alert(resultado.mensagem);
+
+        formularioProducao.reset();
+        controlarCampos();
+        carregarProducoes();
+
+    } catch (erro) {
+        console.error(erro);
+        alert(erro.message || 'Não foi possível cadastrar a produção.');
+    }
+});
+
+
+async function carregarProducoes() {
+    const usuario = auth.currentUser;
+
+    if (!usuario) {
+        return;
+    }
+
+    try {
+        const token = await usuario.getIdToken();
+
+        const resposta = await fetch('php/api/listar-producoes.php', {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (!resposta.ok) {
+            throw new Error('Erro ao buscar produções.');
+        }
+
+        const producoes = await resposta.json();
+
+        listaProducoes.innerHTML = '';
+
+        if (producoes.length === 0) {
+            listaProducoes.innerHTML = `
+                <p>Nenhuma produção cadastrada.</p>
+            `;
+            return;
+        }
+
+        producoes.forEach(producao => {
+            const item = document.createElement('div');
+
+            item.innerHTML = `
+                <h3>${producao.titulo}</h3>
+                <p>Tipo: ${producao.tipo}</p>
+                <p>Status: ${producao.status}</p>
+            `;
+
+            listaProducoes.appendChild(item);
+        });
+
+    } catch (erro) {
+        console.error(erro);
+
+        listaProducoes.innerHTML = `
+            <p>Não foi possível carregar as produções.</p>
+        `;
+    }
 }
 
-carregarProducoes();
 
 const tipoProducao = document.getElementById('tipo');
 
@@ -73,3 +154,116 @@ function controlarCampos() {
 tipoProducao.addEventListener('change', controlarCampos);
 
 controlarCampos();
+
+const cadastrarButton = document.getElementById('cadastrarButton');
+
+const mensagemAutenticacao = document.getElementById('mensagemAutenticacao');
+
+cadastrarButton.addEventListener('click', async () => {
+
+    const email = document.getElementById('email').value.trim();
+    const senha = document.getElementById('senha').value;
+
+    try {
+
+        const resultado = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+        mensagemAutenticacao.textContent =
+            'Conta criada com sucesso!';
+
+        console.log('Usuário cadastrado:', resultado.user);
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        mensagemAutenticacao.textContent =
+            'Não foi possível criar a conta. Verifique os dados informados.';
+
+    }
+
+});
+
+const loginButton = document.getElementById('loginButton');
+
+loginButton.addEventListener('click', async () => {
+
+    const email = document.getElementById('email').value.trim();
+    const senha = document.getElementById('senha').value;
+
+    try {
+
+        const resultado = await signInWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+        mensagemAutenticacao.textContent =
+            'Login realizado com sucesso!';
+
+        console.log('Usuário autenticado:', resultado.user);
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        mensagemAutenticacao.textContent =
+            'Não foi possível entrar. Verifique seu e-mail e senha.';
+
+    }
+
+});
+
+const formularioAutenticacao = document.getElementById('formularioAutenticacao');
+
+const informacoesUsuario = document.getElementById('informacoesUsuario');
+
+const usuarioLogado = document.getElementById('usuarioLogado');
+
+onAuthStateChanged(auth, (usuario) => {
+
+    if (usuario) {
+        carregarProducoes();
+
+        formularioAutenticacao.hidden = true;
+        informacoesUsuario.hidden = false;
+
+        usuarioLogado.textContent = `Conectado como: ${usuario.email}`;
+
+    } else {
+        formularioAutenticacao.hidden = false;
+        informacoesUsuario.hidden = true;
+
+        usuarioLogado.textContent = '';
+
+        listaProducoes.innerHTML = '';
+    }
+
+});
+
+const logoutButton = document.getElementById('logoutButton');
+
+logoutButton.addEventListener('click', async () => {
+
+    try {
+
+        await signOut(auth);
+
+        mensagemAutenticacao.textContent =
+            'Você saiu da sua conta.';
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        mensagemAutenticacao.textContent =
+            'Não foi possível sair da conta.';
+
+    }
+
+});
