@@ -14,3 +14,7 @@ vendor/
 *.log
 .DS_Store
 Thumbs.db
+
+# Credenciais do Firebase
+*-service-account.json
+firebase-credentials.json

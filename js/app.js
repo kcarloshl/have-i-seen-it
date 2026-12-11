@@ -152,6 +152,15 @@ function atualizarResumo(producoes) {
         producoes.filter(producao => producao.status === 'Concluído').length;
 }
 
+function escaparHTML(valor) {
+    return String(valor ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+}
+
 function exibirProducoes(producoes) {
     listaProducoes.innerHTML = '';
 
@@ -167,61 +176,63 @@ function exibirProducoes(producoes) {
 
         item.classList.add('producao-item');
 
+
         item.innerHTML = `
             <div class="producao-cabecalho">
-                <h3>${producao.titulo}</h3>
-                <span class="producao-status">${producao.status}</span>
+                <h3>${escaparHTML(producao.titulo)}</h3>
+                <span class="producao-status">${escaparHTML(producao.status)}</span>
             </div>
 
             <p class="producao-categoria">
-                ${producao.tipo} · ${producao.genero || 'Gênero não informado'} · ${producao.ano_lancamento || 'Ano não informado'}
+                ${escaparHTML(producao.tipo)} · ${escaparHTML(producao.genero || 'Gênero não informado')} · ${escaparHTML(producao.ano_lancamento || 'Ano não informado')}
             </p>
 
             <div class="producao-detalhes">
                 <p>
                     <strong>Diretor/Criador:</strong>
-                    ${producao.diretor_criador || 'Não informado'}
+                    ${escaparHTML(producao.diretor_criador || 'Não informado')}
                 </p>
 
                 ${producao.tipo === 'Filme' ? `
                     <p>
                         <strong>Duração:</strong>
-                        ${producao.duracao_minutos ? producao.duracao_minutos + ' minutos' : 'Não informada'}
+                        ${escaparHTML(producao.duracao_minutos ? producao.duracao_minutos + ' minutos' : 'Não informada')}
                     </p>
                 ` : `
                     <p>
                         <strong>Temporadas:</strong>
-                        ${producao.total_temporadas || 'Não informadas'}
+                        ${escaparHTML(producao.total_temporadas || 'Não informadas')}
                     </p>
                 `}
 
                 <p>
                     <strong>Avaliação:</strong>
-                    ${producao.avaliacao !== null ? producao.avaliacao + '/10' : 'Não avaliado'}
+                    ${escaparHTML(producao.avaliacao !== null ? producao.avaliacao + '/10' : 'Não avaliado')}
                 </p>
 
                 <p>
                     <strong>Data de visualização:</strong>
-                    ${producao.data_visualizacao || 'Não informada'}
+                    ${escaparHTML(producao.data_visualizacao || 'Não informada')}
                 </p>
             </div>
 
             ${producao.observacoes ? `
                 <p class="producao-observacoes">
-                    <strong>Observações:</strong> ${producao.observacoes}
+                    <strong>Observações:</strong> ${escaparHTML(producao.observacoes)}
                 </p>
             ` : ''}
 
             <div class="producao-acoes">
-                <button type="button" class="editarButton" data-id="${producao.id}">
+                <button type="button" class="editarButton" data-id="${escaparHTML(producao.id)}">
                     Editar
                 </button>
 
-                <button type="button" class="excluirButton" data-id="${producao.id}">
+                <button type="button" class="excluirButton" data-id="${escaparHTML(producao.id)}">
                     Excluir
                 </button>
             </div>
         `;
+
 
         listaProducoes.appendChild(item);
     });
@@ -320,6 +331,9 @@ listaProducoes.addEventListener('click', async (event) => {
     producaoEmEdicao = producao.id;
 
     salvarProducaoButton.textContent = 'Salvar alterações';
+
+    formularioProducao.hidden = false;
+    mostrarFormularioButton.textContent = 'Fechar formulário';
 
     document.getElementById('titulo').value = producao.titulo;
     document.getElementById('tipo').value = producao.tipo;
@@ -449,6 +463,10 @@ onAuthStateChanged(auth, (usuario) => {
         usuarioLogado.textContent = '';
 
         listaProducoes.innerHTML = '';
+
+        producoesCarregadas = [];
+
+        atualizarResumo([]);
     }
 
 });

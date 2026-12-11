@@ -1,5 +1,9 @@
 {
+    "name": "have-i-seen-it/app",
+    "description": "Aplicação web para organizar filmes e séries assistidos ou desejados.",
+    "type": "project",
+    "license": "proprietary",
     "require": {
-        "kreait/firebase-php": "8.8"
+        "kreait/firebase-php": "^8.8"
     }
 }
