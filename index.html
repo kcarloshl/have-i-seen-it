@@ -141,6 +141,30 @@
         <section>
             <h2>Minhas produções</h2>
 
+            <div>
+                <label for="pesquisaTitulo">Pesquisar por título:</label>
+                <input type="text" id="pesquisaTitulo" placeholder="Digite o título da produção...">
+            </div>
+
+            <div>
+                <label for="filtroTipo">Filtrar por tipo:</label>
+                <select id="filtroTipo">
+                    <option value="">Todos os tipos</option>
+                    <option value="Filme">Filme</option>
+                    <option value="Série">Série</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtroStatus">Filtrar por status:</label>
+                <select id="filtroStatus">
+                    <option value="">Todos os status</option>
+                    <option value="Quero assistir">Quero assistir</option>
+                    <option value="Assistindo">Assistindo</option>
+                    <option value="Concluído">Concluído</option>
+                </select>
+            </div>
+
             <div id="listaProducoes">
                 <p>Carregando produções...</p>
             </div>

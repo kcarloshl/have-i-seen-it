@@ -20,6 +20,9 @@ console.log('Firebase inicializado:', app);
 console.log('Firebase Authentication:', auth);
 
 const listaProducoes = document.getElementById('listaProducoes');
+const pesquisaTitulo = document.getElementById('pesquisaTitulo');
+const filtroTipo = document.getElementById('filtroTipo');
+const filtroStatus = document.getElementById('filtroStatus');
 const formularioProducao = document.getElementById('formularioProducao');
 const salvarProducaoButton = document.getElementById('salvarProducaoButton');
 
@@ -114,34 +117,7 @@ async function carregarProducoes() {
 
         producoesCarregadas = producoes;
 
-        listaProducoes.innerHTML = '';
-
-        if (producoes.length === 0) {
-            listaProducoes.innerHTML = `
-                <p>Nenhuma produção cadastrada.</p>
-            `;
-            return;
-        }
-
-        producoes.forEach(producao => {
-            const item = document.createElement('div');
-
-            item.innerHTML = `
-                <h3>${producao.titulo}</h3>
-                <p>Tipo: ${producao.tipo}</p>
-                <p>Status: ${producao.status}</p>
-
-                <button type="button" class="editarButton" data-id="${producao.id}">
-                    Editar
-                </button>
-
-                <button type="button" class="excluirButton" data-id="${producao.id}">
-                    Excluir
-                </button>
-            `;
-
-            listaProducoes.appendChild(item);
-        });
+        exibirProducoes(producoes);
 
     } catch (erro) {
         console.error(erro);
@@ -150,6 +126,64 @@ async function carregarProducoes() {
             <p>Não foi possível carregar as produções.</p>
         `;
     }
+}
+
+function exibirProducoes(producoes) {
+    listaProducoes.innerHTML = '';
+
+    if (producoes.length === 0) {
+        listaProducoes.innerHTML = `
+            <p>Nenhuma produção encontrada.</p>
+        `;
+        return;
+    }
+
+    producoes.forEach(producao => {
+        const item = document.createElement('div');
+
+        item.innerHTML = `
+            <h3>${producao.titulo}</h3>
+            <p>Tipo: ${producao.tipo}</p>
+            <p>Status: ${producao.status}</p>
+
+            <button type="button" class="editarButton" data-id="${producao.id}">
+                Editar
+            </button>
+
+            <button type="button" class="excluirButton" data-id="${producao.id}">
+                Excluir
+            </button>
+        `;
+
+        listaProducoes.appendChild(item);
+    });
+}
+
+function filtrarProducoes() {
+    const tituloPesquisa = pesquisaTitulo.value
+        .trim()
+        .toLowerCase();
+
+    const tipoSelecionado = filtroTipo.value;
+    const statusSelecionado = filtroStatus.value;
+
+    const producoesFiltradas = producoesCarregadas.filter(producao => {
+        const correspondeTitulo = producao.titulo
+            .toLowerCase()
+            .includes(tituloPesquisa);
+
+        const correspondeTipo = tipoSelecionado === ''
+            || producao.tipo === tipoSelecionado;
+
+        const correspondeStatus = statusSelecionado === ''
+            || producao.status === statusSelecionado;
+
+        return correspondeTitulo
+            && correspondeTipo
+            && correspondeStatus;
+    });
+
+    exibirProducoes(producoesFiltradas);
 }
 
 listaProducoes.addEventListener('click', async (event) => {
@@ -372,3 +406,9 @@ logoutButton.addEventListener('click', async () => {
     }
 
 });
+
+pesquisaTitulo.addEventListener('input', filtrarProducoes);
+
+filtroTipo.addEventListener('change', filtrarProducoes);
+
+filtroStatus.addEventListener('change', filtrarProducoes);
