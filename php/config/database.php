@@ -1,6 +1,6 @@
 <?php
 
-$caminhoLocal = 'C:/xampp/private/have_i_seen_it.db';
+$caminhoLocal = 'C:/xampp/private/have_i_seen_it_v2.db';
 
 $caminhoHospedagem = dirname(__DIR__, 2)
     . '/private/have_i_seen_it.db';
