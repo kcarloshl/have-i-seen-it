@@ -34,6 +34,17 @@ CREATE TABLE IF NOT EXISTS producoes (
     data_visualizacao TEXT,
     observacoes TEXT,
 
+    poster_url TEXT,
+    tmdb_id INTEGER,
+    sinopse TEXT,
+    favorito INTEGER NOT NULL DEFAULT 0
+        CHECK (favorito IN (0, 1)),
+    temporada_atual INTEGER,
+    episodio_atual INTEGER,
+
     criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     atualizado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_producoes_usuario
+    ON producoes(usuario_uid);
